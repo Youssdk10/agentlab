@@ -6,7 +6,7 @@ def call_model(messages, tools):
     return response.message
 
 
-def run_agent (user_input, toolbox, max_steps = 5):
+def run_agent(user_input, toolbox, max_steps=5, model=call_model):
 #Building Conversation History
     messages = [
         {
@@ -20,7 +20,7 @@ def run_agent (user_input, toolbox, max_steps = 5):
     ]
     for step in range(max_steps):
 
-        reply = call_model(messages, toolbox.schemas)
+        reply = model (messages, toolbox.schemas)
 
         # Append the assistant's response
         messages.append(reply)
@@ -32,7 +32,7 @@ def run_agent (user_input, toolbox, max_steps = 5):
         for call in reply.tool_calls:
             name = call.function.name
             arguments = call.function.arguments
-            
+
             try:
                 result = toolbox.call(name, arguments)
             except Exception as exc:
