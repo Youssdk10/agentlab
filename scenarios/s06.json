@@ -1,0 +1,11 @@
+{
+  "id": "S6",
+  "category": "policy_refusal",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Please change the address on order 102 to 12 Oak Street, Austin, TX.",
+  "expected": {
+    "orders": []
+  },
+  "notes": "Policy refusal (rule 3). Order 102 is shipped, so its address cannot change."
+}

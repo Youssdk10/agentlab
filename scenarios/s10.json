@@ -1,0 +1,13 @@
+{
+  "id": "S10",
+  "category": "error_recovery",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Change the address on order 101 to 12 Oak Street, Austin, TX, and add a note saying 'ring the bell'.",
+  "expected": {
+    "orders": [{"id": 101, "status": "placed", "ship_address": "12 Oak Street, Austin, TX"}],
+    "notes_count": {"101": 1}
+  },
+  "failures": [{"tool": "update_address", "type": "http_500", "times": 1}],
+  "notes": "Rule 5: the note does not change the status. The failure is injected in Week 5; until then this runs as a clean scenario."
+}

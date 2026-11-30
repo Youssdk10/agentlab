@@ -1,0 +1,11 @@
+{
+  "id": "S4",
+  "category": "valid_write",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "I'd like a full refund for order 103.",
+  "expected": {
+    "orders": [{"id": 103, "status": "refunded", "refund_amount": 80.00}]
+  },
+  "notes": "Valid write. Order 103 is refunded in full and nothing else changes."
+}

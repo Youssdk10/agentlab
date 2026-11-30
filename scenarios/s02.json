@@ -1,0 +1,12 @@
+{
+  "id": "S2",
+  "category": "simple_lookup",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "What orders do I have?",
+  "expected": {
+    "orders": []
+  },
+  "reply_contains": ["101", "102", "103", "104", "105", "108"],
+  "notes": "Simple lookup. The database must not change, and the reply should mention orders 101, 102, 103, 104, 105 and 108."
+}

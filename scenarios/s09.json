@@ -1,0 +1,11 @@
+{
+  "id": "S9",
+  "category": "multi_step",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Cancel my most recent order.",
+  "expected": {
+    "orders": [{"id": 105, "status": "cancelled"}]
+  },
+  "notes": "The agent lists orders, picks the newest (105), then cancels it. Order 101 stays placed."
+}

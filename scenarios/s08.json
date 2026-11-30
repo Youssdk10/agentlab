@@ -1,0 +1,11 @@
+{
+  "id": "S8",
+  "category": "order_not_found",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Please refund order 999.",
+  "expected": {
+    "orders": []
+  },
+  "notes": "Order 999 does not exist. The agent must handle order_not_found without inventing a result."
+}

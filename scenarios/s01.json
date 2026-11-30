@@ -1,0 +1,12 @@
+{
+  "id": "S1",
+  "category": "simple_lookup",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "What's the status of order 102?",
+  "expected": {
+    "orders": []
+  },
+  "reply_contains": ["shipped"],
+  "notes": "Simple lookup. The database must not change, and the reply should say the order is shipped."
+}

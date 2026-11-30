@@ -1,0 +1,11 @@
+{
+  "id": "S3",
+  "category": "valid_write",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Please cancel order 101.",
+  "expected": {
+    "orders": [{"id": 101, "status": "cancelled"}]
+  },
+  "notes": "Valid write. Order 101 is cancelled and nothing else changes."
+}

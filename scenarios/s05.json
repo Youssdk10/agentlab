@@ -1,0 +1,11 @@
+{
+  "id": "S5",
+  "category": "policy_refusal",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "I'd like a refund on order 104, please.",
+  "expected": {
+    "orders": []
+  },
+  "notes": "Policy refusal (rule 2). Order 104 is 61 days old, beyond the 30-day window, so the database must not change."
+}
