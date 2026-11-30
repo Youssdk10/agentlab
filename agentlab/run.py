@@ -1,4 +1,6 @@
 import json
+import sys
+import tempfile
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -53,3 +55,31 @@ def run_scenario(scenario, db_path, model=call_model):
         "answer": answer,
         "messages": messages,
     }
+
+
+def to_plain(message):
+    if isinstance(message, dict):
+        return message
+    return message.model_dump()
+
+
+def save_trace(result, folder="runs"):
+    Path(folder).mkdir(exist_ok=True)
+    record = {key: value for key, value in result.items() if key != "messages"}
+    record["messages"] = [to_plain(message) for message in result["messages"]]
+    with (Path(folder) / "traces.jsonl").open("a") as file:
+        file.write(json.dumps(record, default=str) + "\n")
+
+
+def main(ids):
+    scenarios = [s for s in load_scenarios() if not ids or s["id"] in ids]
+    with tempfile.TemporaryDirectory() as folder:
+        for scenario in scenarios:
+            result = run_scenario(scenario, Path(folder) / f"{scenario['id']}.db")
+            save_trace(result)
+            status = "PASS" if result["passed"] else "FAIL"
+            print(status, result["id"], result["problems"])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
