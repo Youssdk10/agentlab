@@ -21,7 +21,7 @@ class FakeModel:
 
 
 class FakeToolBox:
-    schemas = []
+    schemas = ()
 
     def call(self, name, arguments):
         return {"ok": True}
@@ -43,7 +43,7 @@ class CrashingToolBox(FakeToolBox):
 
 def test_finishes_normally():
     model = FakeModel([make_reply("Order 101 is placed.")])
-    answer, messages = run_agent("Status of 101?", FakeToolBox(), model=model)
+    answer, _messages = run_agent("Status of 101?", FakeToolBox(), model=model)
     assert answer == "Order 101 is placed."
 
 
@@ -68,7 +68,7 @@ def test_stops_at_step_cap():
         for _ in range(3)
     ]
     model = FakeModel(replies)
-    answer, messages = run_agent("Status of 101?", toolbox, max_steps=3, model=model)
+    answer, _messages = run_agent("Status of 101?", toolbox, max_steps=3, model=model)
     assert answer == "Maximum steps reached."
     assert len(toolbox.calls) == 3
 

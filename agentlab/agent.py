@@ -1,5 +1,7 @@
-from ollama import chat
 import json
+
+from ollama import chat
+
 
 def call_model(messages, tools):
     response = chat(model="qwen3:4b", messages=messages, tools=tools, think=False)
@@ -35,7 +37,7 @@ def run_agent(user_input, toolbox, max_steps=5, model=call_model):
 
             try:
                 result = toolbox.call(name, arguments)
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 result = {"error": "tool_failed", "message": str(exc)}
             messages.append(
                 {"role": "tool", "tool_name": name, "content": json.dumps(result)}
