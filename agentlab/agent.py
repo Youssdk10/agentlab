@@ -7,13 +7,18 @@ def call_model(messages, tools):
     response = chat(model="qwen3:4b", messages=messages, tools=tools, think=False)
     return response.message
 
+DEFAULT_SYSTEM_PROMPT = "You are a customer service agent, use available tools when necessary"
 
-def run_agent(user_input, toolbox, max_steps=5, model=call_model):
+def run_agent(user_input,
+    toolbox,
+    max_steps=8,
+    model=call_model,
+    system_prompt=DEFAULT_SYSTEM_PROMPT,):
 #Building Conversation History
     messages = [
         {
             "role": "system",
-            "content": "You are a customer service agent, use available tools when necessary"
+            "content": system_prompt,
         },
         {
             "role": "user",
