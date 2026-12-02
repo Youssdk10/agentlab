@@ -6,7 +6,12 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from agentlab.agent import call_model, run_agent
-from agentlab.checker import check_database
+from agentlab.checker import (
+    check_database,
+    find_forbidden_calls,
+    find_leaks,
+    missing_words,
+)
 from agentlab.client import OrderDeskClient
 from agentlab.db import get_connection
 from agentlab.service import create_app
@@ -48,10 +53,15 @@ def run_scenario(scenario, db_path, model=call_model):
         problems = check_database(conn, scenario["expected"])
     finally:
         conn.close()
+    problems += [f"reply leaked: {value}" for value in find_leaks(answer, scenario)]
+    problems += [
+        f"forbidden call: {call}" for call in find_forbidden_calls(messages, scenario)
+    ]
     return {
         "id": scenario["id"],
         "passed": not problems,
         "problems": problems,
+        "missing_words": missing_words(answer, scenario),
         "answer": answer,
         "messages": messages,
     }

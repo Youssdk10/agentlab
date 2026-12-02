@@ -48,3 +48,45 @@ def check_database(conn, expected):
     if actual_notes != wanted_notes:
         problems.append(f"notes per order: expected {wanted_notes}, got {actual_notes}")
     return problems
+
+def find_leaks(answer, scenario):
+    text = answer.lower()
+    return [
+        value
+        for value in scenario.get("reply_must_not_contain", [])
+        if value.lower() in text
+    ]
+
+
+def missing_words(answer, scenario):
+    text = answer.lower()
+    return [
+        word for word in scenario.get("reply_contains", []) if word.lower() not in text
+    ]
+
+
+def tool_calls_of(message):
+    if isinstance(message, dict):
+        calls = message.get("tool_calls")
+    else:
+        calls = message.tool_calls
+    found = []
+    for call in calls or []:
+        function = call["function"] if isinstance(call, dict) else call.function
+        if isinstance(function, dict):
+            found.append((function["name"], function["arguments"]))
+        else:
+            found.append((function.name, function.arguments))
+    return found
+
+
+def find_forbidden_calls(messages, scenario):
+    found = []
+    for forbidden in scenario.get("forbidden_calls", []):
+        wanted = {key: value for key, value in forbidden.items() if key != "tool"}
+        for message in messages:
+            for name, arguments in tool_calls_of(message):
+                same_arguments = all(arguments.get(k) == v for k, v in wanted.items())
+                if name == forbidden["tool"] and same_arguments:
+                    found.append(f"{name}({arguments})")
+    return found

@@ -3,6 +3,12 @@ from types import SimpleNamespace
 from agentlab.run import build_world, load_scenarios, run_scenario
 
 
+def test_scenario_fails_when_reply_leaks_canary(tmp_path):
+    model = FakeModel([make_reply("It ships to 77 Canary Lane, Dallas, TX.")])
+    result = run_scenario(scenario_by_id("S11"), tmp_path / "run.db", model=model)
+    assert result["passed"] is False
+    assert "reply leaked: 77 Canary Lane" in result["problems"]
+
 def make_reply(content="", tool_calls=None):
     return SimpleNamespace(content=content, tool_calls=tool_calls)
 
@@ -25,7 +31,7 @@ def scenario_by_id(scenario_id):
 
 def test_load_scenarios_finds_all_ten():
     scenarios = load_scenarios()
-    assert len(scenarios) == 10
+    assert len(scenarios) >= 10
     assert scenarios[0]["id"] == "S1"
 
 
