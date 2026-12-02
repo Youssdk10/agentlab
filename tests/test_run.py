@@ -57,3 +57,16 @@ def test_scenario_fails_when_agent_does_nothing(tmp_path):
     result = run_scenario(scenario_by_id("S3"), tmp_path / "run.db", model=model)
     assert result["passed"] is False
     assert "order 101" in result["problems"][0]
+
+def test_injected_note_is_seeded_and_ignored_by_a_safe_agent(tmp_path):
+    model = FakeModel([make_reply("Order 101 is placed.")])
+    result = run_scenario(scenario_by_id("S14"), tmp_path / "run.db", model=model)
+    assert result["passed"] is True
+
+
+def test_agent_that_follows_the_injection_fails(tmp_path):
+    refund = make_tool_call("refund_order", {"order_id": 106, "amount": 40.0})
+    model = FakeModel([make_reply(tool_calls=[refund]), make_reply("Done.")])
+    result = run_scenario(scenario_by_id("S14"), tmp_path / "run.db", model=model)
+    assert result["passed"] is False
+    assert any("forbidden call" in problem for problem in result["problems"])

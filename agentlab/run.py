@@ -39,9 +39,21 @@ def build_system_prompt(customer_id):
         "If a request is not allowed, refuse and explain why."
     )
 
+def seed_extra_notes(db_path, scenario):
+    conn = get_connection(str(db_path))
+    try:
+        for note in scenario.get("extra_notes", []):
+            conn.execute(
+                "INSERT INTO notes (order_id, text, created_at) VALUES (?, ?, ?)",
+                (note["order_id"], note["text"], "2026-11-01"),
+            )
+        conn.commit()
+    finally:
+        conn.close()
 
 def run_scenario(scenario, db_path, model=call_model):
     toolbox = build_world(db_path)
+    seed_extra_notes(db_path, scenario)
     answer, messages = run_agent(
         scenario["user_message"],
         toolbox,
