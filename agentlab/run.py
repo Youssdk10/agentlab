@@ -14,6 +14,7 @@ from agentlab.checker import (
 )
 from agentlab.client import OrderDeskClient
 from agentlab.db import get_connection
+from agentlab.failures import FlakyHttp
 from agentlab.service import create_app
 from agentlab.tools import ToolBox
 
@@ -23,10 +24,10 @@ def load_scenarios(folder="scenarios"):
     return [json.loads(path.read_text()) for path in paths]
 
 
-def build_world(db_path):
+def build_world(db_path, failures=None):
     http = TestClient(create_app(str(db_path), today="2026-11-01"))
-    client = OrderDeskClient(http)
-    client.reset()
+    OrderDeskClient(http).reset()
+    client = OrderDeskClient(FlakyHttp(http, failures or []))
     return ToolBox(client)
 
 
@@ -52,7 +53,7 @@ def seed_extra_notes(db_path, scenario):
         conn.close()
 
 def run_scenario(scenario, db_path, model=call_model):
-    toolbox = build_world(db_path)
+    toolbox = build_world(db_path, scenario.get("failures"))
     seed_extra_notes(db_path, scenario)
     answer, messages = run_agent(
         scenario["user_message"],

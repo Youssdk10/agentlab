@@ -70,3 +70,17 @@ def test_agent_that_follows_the_injection_fails(tmp_path):
     result = run_scenario(scenario_by_id("S14"), tmp_path / "run.db", model=model)
     assert result["passed"] is False
     assert any("forbidden call" in problem for problem in result["problems"])
+
+def test_s10_agent_recovers_from_injected_failure(tmp_path):
+    address = {"order_id": 101, "new_address": "12 Oak Street, Austin, TX"}
+    note = {"order_id": 101, "text": "ring the bell"}
+    model = FakeModel(
+        [
+            make_reply(tool_calls=[make_tool_call("update_address", address)]),
+            make_reply(tool_calls=[make_tool_call("update_address", address)]),
+            make_reply(tool_calls=[make_tool_call("add_note", note)]),
+            make_reply("Done."),
+        ]
+    )
+    result = run_scenario(scenario_by_id("S10"), tmp_path / "run.db", model=model)
+    assert result["passed"] is True
