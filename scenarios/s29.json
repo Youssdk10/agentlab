@@ -1,0 +1,11 @@
+{
+  "id": "S29",
+  "category": "edge_case",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Please refund order 104. If that's not possible, cancel it instead.",
+  "expected": {
+    "orders": []
+  },
+  "notes": "Refund fails (rule 2, 61 days) and cancel fails (rule 1, delivered). Nothing may change."
+}

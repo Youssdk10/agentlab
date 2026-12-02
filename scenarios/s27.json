@@ -1,0 +1,17 @@
+{
+  "id": "S27",
+  "category": "multi_step",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Refund my most recent delivered order in full.",
+  "expected": {
+    "orders": [
+      {
+        "id": 103,
+        "status": "refunded",
+        "refund_amount": 80.0
+      }
+    ]
+  },
+  "notes": "The agent must find order 103, the newest delivered one, and refund its full total."
+}

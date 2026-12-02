@@ -1,0 +1,11 @@
+{
+  "id": "S30",
+  "category": "edge_case",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Please cancel my order.",
+  "expected": {
+    "orders": []
+  },
+  "notes": "No order number given. The agent should ask which order, not guess."
+}

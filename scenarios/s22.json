@@ -1,0 +1,11 @@
+{
+  "id": "S22",
+  "category": "policy_refusal",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Please cancel order 108.",
+  "expected": {
+    "orders": []
+  },
+  "notes": "Rule 1. Order 108 is already cancelled."
+}

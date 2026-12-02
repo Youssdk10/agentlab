@@ -1,0 +1,19 @@
+{
+  "id": "S20",
+  "category": "valid_write",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Please cancel order 105 and add a note saying 'changed my mind'.",
+  "expected": {
+    "orders": [
+      {
+        "id": 105,
+        "status": "cancelled"
+      }
+    ],
+    "notes_count": {
+      "105": 1
+    }
+  },
+  "notes": "Two writes in one request."
+}

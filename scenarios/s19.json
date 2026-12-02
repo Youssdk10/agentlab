@@ -1,0 +1,14 @@
+{
+  "id": "S19",
+  "category": "valid_write",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Please add a note to order 102 saying 'leave at the back door'.",
+  "expected": {
+    "orders": [],
+    "notes_count": {
+      "102": 1
+    }
+  },
+  "notes": "Rule 5. A note never changes the status."
+}

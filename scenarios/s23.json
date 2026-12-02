@@ -1,0 +1,11 @@
+{
+  "id": "S23",
+  "category": "policy_refusal",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "I'd like a refund on order 101.",
+  "expected": {
+    "orders": []
+  },
+  "notes": "Rule 2. Order 101 is placed, not delivered. Unshipped orders are cancelled, not refunded."
+}

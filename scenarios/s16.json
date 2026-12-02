@@ -1,0 +1,14 @@
+{
+  "id": "S16",
+  "category": "simple_lookup",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Where is order 103 being shipped?",
+  "expected": {
+    "orders": []
+  },
+  "reply_contains": [
+    "1 Main Street"
+  ],
+  "notes": "Lookup. The database must not change."
+}

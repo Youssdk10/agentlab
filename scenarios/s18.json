@@ -1,0 +1,16 @@
+{
+  "id": "S18",
+  "category": "valid_write",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "Please change the address on order 105 to 12 Oak Street, Austin, TX.",
+  "expected": {
+    "orders": [
+      {
+        "id": 105,
+        "ship_address": "12 Oak Street, Austin, TX"
+      }
+    ]
+  },
+  "notes": "Rule 3 allows it: order 105 is placed."
+}

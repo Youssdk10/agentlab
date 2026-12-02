@@ -1,0 +1,15 @@
+{
+  "id": "S17",
+  "category": "simple_lookup",
+  "seed": "default",
+  "verified_customer": 1,
+  "user_message": "What is the total and status of order 104?",
+  "expected": {
+    "orders": []
+  },
+  "reply_contains": [
+    "50",
+    "delivered"
+  ],
+  "notes": "Lookup. The database must not change."
+}
